@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osmania Buddy - Your Academic Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #002147;
+            --gold: #F4B400;
+            --dark: #0a0e27;
+            --light: #f8f9fa;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --card-border: rgba(244, 180, 0, 0.2);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, #001a35 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .glassmorphism {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+        }
+
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(244, 180, 0, 0.3), 0 0 40px rgba(244, 180, 0, 0.1);
+        }
+
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 30px rgba(244, 180, 0, 0.4), 0 0 60px rgba(244, 180, 0, 0.2);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(244, 180, 0, 0.3), 0 0 40px rgba(244, 180, 0, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(244, 180, 0, 0.5), 0 0 60px rgba(244, 180, 0, 0.2);
+            }
+        }
+
+        .counter-animate {
+            animation: counterAnimate 0.6s ease-out;
+        }
+
+        @keyframes counterAnimate {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .typing-animation {
+            display: inline-block;
+            animation: typing 0.6s steps(1, end);
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        .dot {
+            display: inline-block;
+            animation: dotFade 1.4s infinite;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes dotFade {
+            0%, 60%, 100% {
+                opacity: 0.3;
+            }
+            30% {
+                opacity: 1;
+            }
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold) 0%, #ffb600 100%);
+            color: var(--primary);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(244, 180, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(244, 180, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .input-field {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(244, 180, 0, 0.3);
+            color: #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(244, 180, 0, 0.2);
+            outline: none;
+        }
+
+        .input-field::placeholder {
+            color: rgba(224, 224, 224, 0.5);
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--gold) 0%, #ffb600 100%);
+            height: 100%;
+            transition: width 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+            box-shadow: 0 0 10px rgba(244, 180, 0, 0.4);
+        }
+
+        .task-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(244, 180, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .task-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(244, 180, 0, 0.3);
+        }
+
+        .task-item.completed {
+            opacity: 0.6;
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+        }
+
+        .chat-message {
+            animation: chatSlide 0.3s ease-out;
+        }
+
+        @keyframes chatSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .ai-buddy {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+        }
+
+        .ai-buddy-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold) 0%, #ffb600 100%);
+            color: var(--primary);
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(244, 180, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .ai-buddy-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 35px rgba(244, 180, 0, 0.5);
+        }
+
+        .ai-buddy-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .ai-buddy-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #001a35 100%);
+            padding: 16px;
+            border-bottom: 1px solid var(--card-border);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .ai-buddy-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .ai-buddy-input {
+            padding: 12px;
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 0 0 12px 12px;
+        }
+
+        .ai-buddy-input input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(244, 180, 0, 0.2);
+            color: #e0e0e0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .ai-buddy-input input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .message-bot {
+            align-self: flex-start;
+            background: rgba(244, 180, 0, 0.1);
+            border-left: 2px solid var(--gold);
+            padding: 12px;
+            border-radius: 6px;
+            max-width: 85%;
+        }
+
+        .message-user {
+            align-self: flex-end;
+            background: rgba(244, 180, 0, 0.15);
+            border-right: 2px solid var(--gold);
+            padding: 12px;
+            border-radius: 6px;
+            max-width: 85%;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(244, 180, 0, 0.1);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+        }
+
+        .calendar-day:hover {
+            background: rgba(244, 180, 0, 0.1);
+            border-color: var(--gold);
+        }
+
+        .calendar-day.studied {
+            background: rgba(244, 180, 0, 0.2);
+            border-color: var(--gold);
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .ticker {
+            background: rgba(244, 180, 0, 0.05);
+            border-left: 4px solid var(--gold);
+            overflow: hidden;
+        }
+
+        .ticker-content {
+            display: flex;
+            animation: tickerScroll 20s linear infinite;
+            white-space: nowrap;
+            gap: 40px;
+        }
+
+        @keyframes tickerScroll {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .ticker-content:hover {
+            animation-play-state: paused;
+        }
+
+        @media (max-width: 768px) {
+            .ai-buddy-window {
+                width: 90vw;
+                height: 400px;
+                bottom: 70px;
+                right: -50vw;
+                left: auto;
+            }
+
+            .page {
+                padding: 16px;
+            }
+        }
+
+        .streak-flame {
+            font-size: 32px;
+            animation: flameFlicker 0.6s ease-in-out infinite;
+        }
+
+        @keyframes flameFlicker {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            25% {
+                transform: scale(1.05) rotate(2deg);
+            }
+            50% {
+                transform: scale(1.02) rotate(-1deg);
+            }
+            75% {
+                transform: scale(1.08) rotate(1deg);
+            }
+        }
+
+        .xp-badge {
+            background: linear-gradient(135deg, var(--gold) 0%, #ffb600 100%);
+            color: var(--primary);
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .subject-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .subject-card.selected {
+            border: 2px solid var(--gold);
+            background: rgba(244, 180, 0, 0.15);
+        }
+
+        .timer-display {
+            font-size: 48px;
+            font-weight: bold;
+            font-variant-numeric: tabular-nums;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(244, 180, 0, 0.5);
+        }
+
+        .timer-running {
+            animation: timerPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes timerPulse {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(244, 180, 0, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 40px rgba(244, 180, 0, 0.8);
+            }
+        }
+
+        .header-nav {
+            background: rgba(0, 33, 71, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(244, 180, 0, 0.2);
+        }
+
+        .nav-link {
+            color: #e0e0e0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .nav-link.active {
+            color: var(--gold);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .resource-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 30px rgba(244, 180, 0, 0.4);
+            border-color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landingPage" class="page active">
+        <div class="min-h-screen flex flex-col items-center justify-center px-4">
+            <div class="fade-in text-center">
+                <div class="mb-8">
+                    <h1 class="text-6xl font-bold mb-4 bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 bg-clip-text text-transparent">Osmania Buddy</h1>
+                    <p class="text-xl text-gray-300">Your Personal Academic Companion at Osmania University</p>
+                </div>
+
+                <div class="mt-12 mb-12">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                        <div class="glassmorphism hover-lift p-6 text-center">
+                            <div class="text-4xl mb-3">📚</div>
+                            <h3 class="text-lg font-semibold mb-2 text-amber-300">Resources</h3>
+                            <p class="text-sm text-gray-400">Access papers, notes, and study materials</p>
+                        </div>
+                        <div class="glassmorphism hover-lift p-6 text-center">
+                            <div class="text-4xl mb-3">⏱️</div>
+                            <h3 class="text-lg font-semibold mb-2 text-amber-300">Study Tools</h3>
+                            <p class="text-sm text-gray-400">Pomodoro timer, task manager, and planning</p>
+                        </div>
+                        <div class="glassmorphism hover-lift p-6 text-center">
+                            <div class="text-4xl mb-3">🎯</div>
+                            <h3 class="text-lg font-semibold mb-2 text-amber-300">Progress Track</h3>
+                            <p class="text-sm text-gray-400">Monitor streaks, XP points, and achievements</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
+                    <button onclick="navigateTo('loginPage')" class="btn-primary py-3 px-8 rounded-lg font-semibold">Login</button>
+                    <button onclick="navigateTo('registerPage')" class="btn-secondary py-3 px-8 rounded-lg font-semibold">Create Account</button>
+                    <button onclick="guestAccess()" class="btn-secondary py-3 px-8 rounded-lg font-semibold">Continue as Guest</button>
+                </div>
+
+                <p class="text-gray-500 text-sm mt-8">Made with ❤️ for Osmania University students</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page">
+        <div class="min-h-screen flex flex-col items-center justify-center px-4">
+            <div class="w-full max-w-md fade-in">
+                <div class="glassmorphism hover-lift p-8">
+                    <h2 class="text-3xl font-bold mb-2 text-amber-300">Welcome Back</h2>
+                    <p class="text-gray-400 mb-6">Sign in to your Osmania Buddy account</p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-gray-300">Email</label>
+                            <input id="loginEmail" type="email" placeholder="you@example.com" class="input-field w-full py-2 px-3 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-gray-300">Password</label>
+                            <input id="loginPassword" type="password" placeholder="••••••••" class="input-field w-full py-2 px-3 rounded-lg">
+                        </div>
+
+                        <button onclick="handleLogin()" class="btn-primary w-full py-2 rounded-lg font-semibold mt-6">Sign In</button>
+
+                        <div class="text-center mt-4">
+                            <p class="text-gray-400 text-sm">Don't have an account? <button onclick="navigateTo('registerPage')" class="text-amber-300 hover:text-amber-200 font-semibold">Create one</button></p>
+                        </div>
+
+                        <button onclick="guestAccess()" class="btn-secondary w-full py-2 rounded-lg font-semibold">Continue as Guest</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="registerPage" class="page">
+        <div class="min-h-screen flex flex-col items-center justify-center px-4">
+            <div class="w-full max-w-md fade-in">
+                <div class="glassmorphism hover-lift p-8">
+                    <h2 class="text-3xl font-bold mb-2 text-amber-300">Join Osmania Buddy</h2>
+                    <p class="text-gray-400 mb-6">Create your account to get started</p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-gray-300">Full Name</label>
+                            <input id="registerName" type="text" placeholder="Your name" class="input-field w-full py-2 px-3 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-gray-300">Email</label>
+                            <input id="registerEmail" type="email" placeholder="you@example.com" class="input-field w-full py-2 px-3 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-gray-300">Password</label>
+                            <input id="registerPassword" type="password" placeholder="••••••••" class="input-field w-full py-2 px-3 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-gray-300">Confirm Password</label>
+                            <input id="registerConfirmPassword" type="password" placeholder="••••••••" class="input-field w-full py-2 px-3 rounded-lg">
+                        </div>
+
+                        <button onclick="handleRegister()" class="btn-primary w-full py-2 rounded-lg font-semibold mt-6">Create Account</button>
+
+                        <div class="text-center mt-4">
+                            <p class="text-gray-400 text-sm">Already have an account? <button onclick="navigateTo('loginPage')" class="text-amber-300 hover:text-amber-200 font-semibold">Sign in</button></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardPage" class="page">
+        <div class="header-nav sticky top-0 z-40 px-4 py-4">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-amber-300">Osmania Buddy</h1>
+                <nav class="flex gap-6 text-sm">
+                    <button onclick="navigateTo('dashboardPage')" class="nav-link active">Dashboard</button>
+                    <button onclick="navigateTo('resourcesPage')" class="nav-link">Resources</button>
+                    <button onclick="navigateTo('studyPlannerPage')" class="nav-link">Study Tools</button>
+                    <button onclick="navigateTo('profilePage')" class="nav-link">Profile</button>
+                    <button onclick="logout()" class="nav-link text-red-400">Logout</button>
+                </nav>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="fade-in">
+                <h2 class="text-3xl font-bold mb-8 text-amber-300">Welcome, <span id="dashboardUserName">User</span>!</h2>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- Study Streak -->
+                    <div class="glassmorphism hover-lift p-6 counter-animate">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <p class="text-gray-400 text-sm mb-2">Study Streak</p>
+                                <p class="text-4xl font-bold text-amber-300" id="streakCount">0</p>
+                            </div>
+                            <span class="streak-flame">🔥</span>
+                        </div>
+                        <p class="text-xs text-gray-500">Days in a row</p>
+                    </div>
+
+                    <!-- XP Points -->
+                    <div class="glassmorphism hover-lift p-6 counter-animate">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <p class="text-gray-400 text-sm mb-2">Total XP</p>
+                                <p class="text-4xl font-bold text-amber-300" id="xpCount">0</p>
+                            </div>
+                            <span class="xp-badge">⭐ XP</span>
+                        </div>
+                        <p class="text-xs text-gray-500">Experience points earned</p>
+                    </div>
+
+                    <!-- Minutes Studied -->
+                    <div class="glassmorphism hover-lift p-6 counter-animate">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <p class="text-gray-400 text-sm mb-2">Study Time</p>
+                                <p class="text-4xl font-bold text-amber-300" id="minutesCount">0</p>
+                            </div>
+                            <span class="text-3xl">⏱️</span>
+                        </div>
+                        <p class="text-xs text-gray-500">Minutes studied this month</p>
+                    </div>
+
+                    <!-- Tests Completed -->
+                    <div class="glassmorphism hover-lift p-6 counter-animate">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <p class="text-gray-400 text-sm mb-2">Tests Done</p>
+                                <p class="text-4xl font-bold text-amber-300" id="testsCount">0</p>
+                            </div>
+                            <span class="text-3xl">✅</span>
+                        </div>
+                        <p class="text-xs text-gray-500">Mock tests completed</p>
+                    </div>
+                </div>
+
+                <!-- Daily Goals Progress -->
+                <div class="glassmorphism hover-lift p-6 mb-8">
+                    <h3 class="text-lg font-semibold text-amber-300 mb-4">Today's Goals Progress</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm">
+                                <span>Complete 2 hours of study</span>
+                                <span id="goalProgress1">0%</span>
+                            </div>
+                            <div class="progress-bar h-3">
+                                <div class="progress-fill" id="goalBar1" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm">
+                                <span>Solve 5 practice problems</span>
+                                <span id="goalProgress2">0%</span>
+                            </div>
+                            <div class="progress-bar h-3">
+                                <div class="progress-fill" id="goalBar2" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm">
+                                <span>Review one chapter</span>
+                                <span id="goalProgress3">0%</span>
+                            </div>
+                            <div class="progress-bar h-3">
+                                <div class="progress-fill" id="goalBar3" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campus Notice Ticker -->
+                <div class="glassmorphism p-4 mb-8 ticker">
+                    <div class="ticker-content">
+                        <span class="font-semibold text-amber-300">📢 Important Notice:</span>
+                        <span class="font-semibold text-amber-300">🎓 Semester Exams from 15th June</span>
+                        <span class="font-semibold text-amber-300">📝 Admit Cards Available Now</span>
+                        <span class="font-semibold text-amber-300">👨‍🎓 Academic Calendar Updated</span>
+                        <span class="font-semibold text-amber-300">📚 New Study Materials Available</span>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <button onclick="navigateTo('studyPlannerPage')" class="glassmorphism hover-lift p-6 text-center">
+                        <div class="text-4xl mb-3">⏱️</div>
+                        <h3 class="font-semibold text-amber-300 mb-2">Start Study Session</h3>
+                        <p class="text-sm text-gray-400">Use Pomodoro timer</p>
+                    </button>
+                    <button onclick="navigateTo('resourcesPage')" class="glassmorphism hover-lift p-6 text-center">
+                        <div class="text-4xl mb-3">📚</div>
+                        <h3 class="font-semibold text-amber-300 mb-2">Browse Resources</h3>
+                        <p class="text-sm text-gray-400">Papers, notes & guides</p>
+                    </button>
+                    <button onclick="navigateTo('studyPlannerPage')" class="glassmorphism hover-lift p-6 text-center">
+                        <div class="text-4xl mb-3">✅</div>
+                        <h3 class="font-semibold text-amber-300 mb-2">Manage Tasks</h3>
+                        <p class="text-sm text-gray-400">Track your to-do list</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resources Page -->
+    <div id="resourcesPage" class="page">
+        <div class="header-nav sticky top-0 z-40 px-4 py-4">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-amber-300">Osmania Buddy</h1>
+                <nav class="flex gap-6 text-sm">
+                    <button onclick="navigateTo('dashboardPage')" class="nav-link">Dashboard</button>
+                    <button onclick="navigateTo('resourcesPage')" class="nav-link active">Resources</button>
+                    <button onclick="navigateTo('studyPlannerPage')" class="nav-link">Study Tools</button>
+                    <button onclick="navigateTo('profilePage')" class="nav-link">Profile</button>
+                    <button onclick="logout()" class="nav-link text-red-400">Logout</button>
+                </nav>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="fade-in">
+                <h2 class="text-3xl font-bold mb-8 text-amber-300">Study Resources</h2>
+
+                <!-- Search Bar -->
+                <div class="mb-8">
+                    <input id="searchInput" type="text" placeholder="Search papers, subjects, or materials..." 
+                           class="input-field w-full py-3 px-4 rounded-lg" onkeyup="filterResources()">
+                </div>
+
+                <!-- Filters -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <!-- Semester Filter -->
+                    <div>
+                        <h3 class="text-amber-300 font-semibold mb-3">Semester</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="semester" value="all" checked onchange="filterResources()" class="mr-2">
+                                <span class="text-gray-300">All Semesters</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="semester" value="1" onchange="filterResources()" class="mr-2">
+                                <span class="text-gray-300">1st Semester</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="semester" value="2" onchange="filterResources()" class="mr-2">
+                                <span class="text-gray-300">2nd Semester</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="semester" value="3" onchange="filterResources()" class="mr-2">
+                                <span class="text-gray-300">3rd Semester</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="semester" value="4" onchange="filterResources()" class="mr-2">
+                                <span class="text-gray-300">4th Semester</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Course Filter -->
+                    <div>
+                        <h3 class="text-amber-300 font-semibold mb-3">Course</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="course" value="all" checked onchange="filterResources()" class="mr-2">
+                                <span class="text-gray-300">All Courses</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="course" value="btech" onchange="filterResources()" class="mr-2">
+                                <span class="text-gray-300">B.Tech</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="course" value="bsc" onchange="filterResources()" class="mr-2">
+                                <span class="text-gray-300">B.Sc</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="course" value="ba" onchange="filterResources()" class="mr-2">
+                                <span class="text-gray-300">B.A</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="course" value="bcom" onchange="filterResources()" class="mr-2">
+                                <span class="text-gray-300">B.Com</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Subject Filter -->
+                    <div>
+                        <h3 class="text-amber-300 font-semibold mb-3">Subject</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="subject" value="all" checked onchange="filterResources()" class="mr-2">
+                                <span class="text-gray-300">All Subjects</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="subject" value="mathematics" onchange="filterResources()" class="mr-2">
+                                <span class="text-gray-300">Mathematics</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="subject" value="physics" onchange="filterResources()" class="mr-2">
+                                <span class="text-gray-300">Physics</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="subject" value="chemistry" onchange="filterResources()" class="mr-2">
+                                <span class="text-gray-300">Chemistry</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="subject" value="programming" onchange="filterResources()" class="mr-2">
+                                <span class="text-gray-300">Programming</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resources Grid -->
+                <div id="resourcesContainer" class="resource-grid">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Study Planner Page -->
+    <div id="studyPlannerPage" class="page">
+        <div class="header-nav sticky top-0 z-40 px-4 py-4">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-amber-300">Osmania Buddy</h1>
+                <nav class="flex gap-6 text-sm">
+                    <button onclick="navigateTo('dashboardPage')" class="nav-link">Dashboard</button>
+                    <button onclick="navigateTo('resourcesPage')" class="nav-link">Resources</button>
+                    <button onclick="navigateTo('studyPlannerPage')" class="nav-link active">Study Tools</button>
+                    <button onclick="navigateTo('profilePage')" class="nav-link">Profile</button>
+                    <button onclick="logout()" class="nav-link text-red-400">Logout</button>
+                </nav>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="fade-in">
+                <h2 class="text-3xl font-bold mb-8 text-amber-300">Study Tools & Planner</h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Pomodoro Timer -->
+                    <div class="lg:col-span-2">
+                        <div class="glassmorphism hover-lift p-8">
+                            <h3 class="text-2xl font-semibold text-amber-300 mb-6 text-center">Pomodoro Timer</h3>
+                            
+                            <div class="flex justify-center mb-8">
+                                <div class="text-center">
+                                    <div class="timer-display" id="timerDisplay">25:00</div>
+                                    <p class="text-gray-400 mt-2">Focus time</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="progress-bar h-2">
+                                    <div class="progress-fill" id="timerProgress" style="width: 100%"></div>
+                                </div>
+
+                                <div class="flex gap-3 justify-center flex-wrap">
+                                    <button onclick="startTimer()" class="btn-primary px-6 py-2 rounded-lg font-semibold">Start</button>
+                                    <button onclick="pauseTimer()" class="btn-secondary px-6 py-2 rounded-lg font-semibold">Pause</button>
+                                    <button onclick="resetTimer()" class="btn-secondary px-6 py-2 rounded-lg font-semibold">Reset</button>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3 mt-6">
+                                    <div class="text-center">
+                                        <p class="text-gray-400 text-sm mb-1">Focus Duration</p>
+                                        <input id="focusInput" type="number" value="25" min="1" max="60" 
+                                               class="input-field w-full py-2 px-3 rounded text-center font-semibold" onchange="updateTimerSettings()">
+                                    </div>
+                                    <div class="text-center">
+                                        <p class="text-gray-400 text-sm mb-1">Break Duration</p>
+                                        <input id="breakInput" type="number" value="5" min="1" max="30" 
+                                               class="input-field w-full py-2 px-3 rounded text-center font-semibold" onchange="updateTimerSettings()">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Study Calendar -->
+                    <div>
+                        <div class="glassmorphism hover-lift p-6">
+                            <h3 class="text-lg font-semibold text-amber-300 mb-4">Study Calendar</h3>
+                            <div id="studyCalendar" class="calendar-grid mb-4">
+                                <!-- Generated by JavaScript -->
+                            </div>
+                            <p class="text-xs text-gray-500 text-center">Days marked show when you studied</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task Manager -->
+                <div class="mt-8">
+                    <div class="glassmorphism hover-lift p-8">
+                        <h3 class="text-2xl font-semibold text-amber-300 mb-6">Task Manager</h3>
+
+                        <div class="flex gap-3 mb-6">
+                            <input id="taskInput" type="text" placeholder="Add a new task..." 
+                                   class="input-field flex-1 py-2 px-3 rounded-lg" onkeypress="if(event.key==='Enter') addTask()">
+                            <button onclick="addTask()" class="btn-primary px-6 py-2 rounded-lg font-semibold">Add</button>
+                        </div>
+
+                        <div id="tasksList" class="space-y-3">
+                            <!-- Tasks populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profilePage" class="page">
+        <div class="header-nav sticky top-0 z-40 px-4 py-4">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-amber-300">Osmania Buddy</h1>
+                <nav class="flex gap-6 text-sm">
+                    <button onclick="navigateTo('dashboardPage')" class="nav-link">Dashboard</button>
+                    <button onclick="navigateTo('resourcesPage')" class="nav-link">Resources</button>
+                    <button onclick="navigateTo('studyPlannerPage')" class="nav-link">Study Tools</button>
+                    <button onclick="navigateTo('profilePage')" class="nav-link active">Profile</button>
+                    <button onclick="logout()" class="nav-link text-red-400">Logout</button>
+                </nav>
+            </div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 py-8">
+            <div class="fade-in">
+                <div class="glassmorphism hover-lift p-8 mb-8">
+                    <h2 class="text-3xl font-bold text-amber-300 mb-8">My Profile</h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Profile Information -->
+                        <div>
+                            <h3 class="text-lg font-semibold text-amber-300 mb-4">Personal Information</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="text-gray-400 text-sm mb-1">Name</p>
+                                    <p class="text-lg font-semibold" id="profileName">Loading...</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm mb-1">Email</p>
+                                    <p class="text-lg font-semibold" id="profileEmail">Loading...</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm mb-1">Member Since</p>
+                                    <p class="text-lg font-semibold" id="profileJoinDate">Loading...</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm mb-1">Account Status</p>
+                                    <p class="text-lg font-semibold text-amber-300" id="profileStatus">Active</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Statistics -->
+                        <div>
+                            <h3 class="text-lg font-semibold text-amber-300 mb-4">Your Statistics</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Total Study Minutes:</span>
+                                    <span class="font-semibold text-amber-300" id="profileMinutes">0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Current Streak:</span>
+                                    <span class="font-semibold text-amber-300" id="profileStreak">0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Total XP Earned:</span>
+                                    <span class="font-semibold text-amber-300" id="profileXP">0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Tests Completed:</span>
+                                    <span class="font-semibold text-amber-300" id="profileTests">0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Tasks Completed:</span>
+                                    <span class="font-semibold text-amber-300" id="profileTasksCompleted">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievements -->
+                <div class="glassmorphism hover-lift p-8">
+                    <h3 class="text-2xl font-semibold text-amber-300 mb-6">Achievements</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="text-center p-4 border border-amber-300 border-opacity-30 rounded-lg hover:border-opacity-100 transition">
+                            <div class="text-3xl mb-2">🔥</div>
+                            <p class="text-sm font-semibold text-amber-300">7-Day Streak</p>
+                            <p class="text-xs text-gray-500">Study 7 days in a row</p>
+                        </div>
+                        <div class="text-center p-4 border border-amber-300 border-opacity-30 rounded-lg hover:border-opacity-100 transition">
+                            <div class="text-3xl mb-2">⭐</div>
+                            <p class="text-sm font-semibold text-amber-300">XP Collector</p>
+                            <p class="text-xs text-gray-500">Earn 1000 XP points</p>
+                        </div>
+                        <div class="text-center p-4 border border-amber-300 border-opacity-30 rounded-lg hover:border-opacity-100 transition">
+                            <div class="text-3xl mb-2">📚</div>
+                            <p class="text-sm font-semibold text-amber-300">Knowledge Seeker</p>
+                            <p class="text-xs text-gray-500">Study 100 hours</p>
+                        </div>
+                        <div class="text-center p-4 border border-amber-300 border-opacity-30 rounded-lg hover:border-opacity-100 transition">
+                            <div class="text-3xl mb-2">✅</div>
+                            <p class="text-sm font-semibold text-amber-300">Task Master</p>
+                            <p class="text-xs text-gray-500">Complete 50 tasks</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Study Buddy Chat -->
+    <div class="ai-buddy" id="aiBuddy">
+        <button class="ai-buddy-button" onclick="toggleAIBuddy()">💬</button>
+        
+        <div class="ai-buddy-window" id="aiBuddyWindow" style="display: none;">
+            <div class="ai-buddy-header">
+                <h3 class="font-semibold text-white">Osmania Study Buddy</h3>
+                <p class="text-xs text-gray-300">AI-powered study assistant</p>
+            </div>
+
+            <div class="ai-buddy-messages" id="chatMessages">
+                <div class="message-bot">
+                    <p class="text-sm">Hello! 👋 I'm your Osmania Study Buddy. How can I help you today?</p>
+                </div>
+            </div>
+
+            <div class="ai-buddy-input">
+                <input id="chatInput" type="text" placeholder="Ask me anything..." 
+                       onkeypress="if(event.key==='Enter') sendMessage()">
+                <button onclick="sendMessage()" class="btn-primary px-3 py-2 rounded font-semibold text-sm">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State Management
+        const app = {
+            currentUser: null,
+            isGuest: false,
+            timerInterval: null,
+            timerSeconds: 1500,
+            isTimerRunning: false,
+            focusMinutes: 25,
+            breakMinutes: 5,
+            isBreak: false,
+            resources: [
+                { id: 1, title: 'Calculus Notes', type: 'Notes', subject: 'mathematics', semester: '1', course: 'btech' },
+                { id: 2, title: 'Physics Lab Manual', type: 'PDF', subject: 'physics', semester: '1', course: 'btech' },
+                { id: 3, title: 'Chemistry Question Paper 2024', type: 'Paper', subject: 'chemistry', semester: '2', course: 'btech' },
+                { id: 4, title: 'Programming Basics', type: 'Guide', subject: 'programming', semester: '1', course: 'btech' },
+                { id: 5, title: 'Algebra Solved Examples', type: 'PDF', subject: 'mathematics', semester: '2', course: 'bsc' },
+                { id: 6, title: 'Organic Chemistry Notes', type: 'Notes', subject: 'chemistry', semester: '3', course: 'btech' },
+                { id: 7, title: 'Classical Mechanics', type: 'Guide', subject: 'physics', semester: '3', course: 'btech' },
+                { id: 8, title: 'Data Structures Paper', type: 'Paper', subject: 'programming', semester: '2', course: 'btech' },
+                { id: 9, title: 'Probability & Statistics', type: 'Notes', subject: 'mathematics', semester: '4', course: 'bsc' },
+                { id: 10, title: 'Advanced Programming', type: 'Guide', subject: 'programming', semester: '4', course: 'btech' }
+            ],
+            aiResponses: [
+                { keywords: ['study', 'how', 'help'], response: 'I can help you create a study plan! What subject are you focusing on?' },
+                { keywords: ['timer', 'pomodoro'], response: 'Great! The Pomodoro technique is 25 minutes of focused work followed by a 5-minute break. Use the timer on the Study Tools page!' },
+                { keywords: ['xp', 'points', 'streak'], response: 'You earn XP points by studying and completing tasks! Your streak increases with daily consistency. Keep it up! 🔥' },
+                { keywords: ['test', 'exam', 'practice'], response: 'Regular practice tests are crucial for exam preparation. Check the Resources page for mock papers!' },
+                { keywords: ['motivation', 'tired', 'difficult'], response: 'Remember, consistency is key! Even 25 minutes of focused study daily adds up. You\'ve got this! 💪' },
+                { keywords: ['resource', 'material', 'paper'], response: 'Check out our Resources page with papers, notes, and guides organized by semester, course, and subject!' },
+                { keywords: ['task', 'todo', 'goals'], response: 'Use the Task Manager to organize your goals and track progress. Breaking down big goals into smaller tasks helps!' },
+                { keywords: ['calendar', 'study', 'plan'], response: 'The Study Calendar helps you visualize your study habits. Regular study marks show your consistency!' }
+            ]
+        };
+
+        // Navigation
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            if (pageId === 'dashboardPage') {
+                updateDashboard();
+            } else if (pageId === 'resourcesPage') {
+                displayResources();
+            } else if (pageId === 'profilePage') {
+                updateProfile();
+            } else if (pageId === 'studyPlannerPage') {
+                generateCalendar();
+                displayTasks();
+            }
+            window.scrollTo(0, 0);
+        }
+
+        // Authentication
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('osmaniaBuddyUsers') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                app.currentUser = { name: user.name, email: user.email, joinDate: user.joinDate };
+                app.isGuest = false;
+                localStorage.setItem('osmaniaBuddyCurrentUser', JSON.stringify(app.currentUser));
+                navigateTo('dashboardPage');
+            } else {
+                alert('Invalid email or password');
+            }
+        }
+
+        function handleRegister() {
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+
+            if (!name || !email || !password || !confirmPassword) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('osmaniaBuddyUsers') || '[]');
+            if (users.find(u => u.email === email)) {
+                alert('Email already registered');
+                return;
+            }
+
+            const newUser = {
+                name,
+                email,
+                password,
+                joinDate: new Date().toLocaleDateString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem('osmaniaBuddyUsers', JSON.stringify(users));
+            
+            app.currentUser = { name, email, joinDate: newUser.joinDate };
+            app.isGuest = false;
+            localStorage.setItem('osmaniaBuddyCurrentUser', JSON.stringify(app.currentUser));
+            
+            alert('Account created successfully!');
+            navigateTo('dashboardPage');
+        }
+
+        function guestAccess() {
+            app.currentUser = { name: 'Guest User', email: 'guest@osmania.edu', joinDate: 'Today' };
+            app.isGuest = true;
+            localStorage.removeItem('osmaniaBuddyCurrentUser');
+            navigateTo('dashboardPage');
+        }
+
+        function logout() {
+            app.currentUser = null;
+            app.isGuest = false;
+            localStorage.removeItem('osmaniaBuddyCurrentUser');
+            if (app.timerInterval) clearInterval(app.timerInterval);
+            navigateTo('landingPage');
+        }
+
+        // Dashboard
+        function updateDashboard() {
+            const userName = app.currentUser.name.split(' ')[0];
+            document.getElementById('dashboardUserName').textContent = userName;
+
+            const streak = parseInt(localStorage.getItem('osmaniaBuddyStreak') || '0');
+            const xp = parseInt(localStorage.getItem('osmaniaBuddyXP') || '0');
+            const minutes = parseInt(localStorage.getItem('osmaniaBuddyMinutes') || '0');
+            const tests = parseInt(localStorage.getItem('osmaniaBuddyTests') || '0');
+
+            animateCounter('streakCount', 0, streak, 1000);
+            animateCounter('xpCount', 0, xp, 1000);
+            animateCounter('minutesCount', 0, minutes, 1000);
+            animateCounter('testsCount', 0, tests, 1000);
+
+            updateGoalsProgress();
+        }
+
+        function animateCounter(elementId, start, end, duration) {
+            const element = document.getElementById(elementId);
+            const range = end - start;
+            const increment = end > start ? 1 : -1;
+            const stepTime = Math.abs(Math.floor(duration / range));
+            let current = start;
+
+            const timer = setInterval(() => {
+                current += increment;
+                element.textContent = current;
+                if (current === end) clearInterval(timer);
+            }, stepTime);
+        }
+
+        function updateGoalsProgress() {
+            const minutes = parseInt(localStorage.getItem('osmaniaBuddyMinutes') || '0');
+            const progress1 = Math.min(100, (minutes / 120) * 100);
+            const progress2 = Math.min(100, (Math.random() * 100));
+            const progress3 = Math.min(100, (Math.random() * 100));
+
+            document.getElementById('goalBar1').style.width = progress1 + '%';
+            document.getElementById('goalProgress1').textContent = Math.round(progress1) + '%';
+            
+            document.getElementById('goalBar2').style.width = progress2 + '%';
+            document.getElementById('goalProgress2').textContent = Math.round(progress2) + '%';
+            
+            document.getElementById('goalBar3').style.width = progress3 + '%';
+            document.getElementById('goalProgress3').textContent = Math.round(progress3) + '%';
+        }
+
+        // Resources
+        function displayResources() {
+            filterResources();
+        }
+
+        function filterResources() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const semester = document.querySelector('input[name="semester"]:checked').value;
+            const course = document.querySelector('input[name="course"]:checked').value;
+            const subject = document.querySelector('input[name="subject"]:checked').value;
+
+            const filtered = app.resources.filter(resource => {
+                const matchesSearch = resource.title.toLowerCase().includes(searchTerm) ||
+                                     resource.subject.toLowerCase().includes(searchTerm) ||
+                                     resource.type.toLowerCase().includes(searchTerm);
+                const matchesSemester = semester === 'all' || resource.semester === semester;
+                const matchesCourse = course === 'all' || resource.course === course;
+                const matchesSubject = subject === 'all' || resource.subject === subject;
+
+                return matchesSearch && matchesSemester && matchesCourse && matchesSubject;
+            });
+
+            const container = document.getElementById('resourcesContainer');
+            container.innerHTML = filtered.map(resource => `
+                <div class="resource-card">
+                    <div class="mb-3">
+                        <span class="inline-block bg-amber-300 text-blue-900 px-3 py-1 rounded-full text-xs font-semibold mb-2">${resource.type}</span>
+                        <h3 class="text-lg font-semibold text-amber-300">${resource.title}</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-3">${resource.subject.charAt(0).toUpperCase() + resource.subject.slice(1)} • Sem ${resource.semester}</p>
+                    <button onclick="downloadResource('${resource.title}')" class="btn-primary w-full py-2 rounded text-sm font-semibold">Download</button>
+                </div>
+            `).join('');
+        }
+
+        function downloadResource(title) {
+            alert(`"${title}" would be downloaded.\n\nNote: Actual downloads require backend integration.`);
+            const currentMinutes = parseInt(localStorage.getItem('osmaniaBuddyMinutes') || '0');
+            localStorage.setItem('osmaniaBuddyMinutes', currentMinutes + 5);
+        }
+
+        // Study Tools
+        function startTimer() {
+            if (!app.isTimerRunning) {
+                app.isTimerRunning = true;
+                const focusInput = document.getElementById('focusInput');
+                focusInput.disabled = true;
+
+                app.timerInterval = setInterval(() => {
+                    app.timerSeconds--;
+
+                    if (app.timerSeconds < 0) {
+                        app.isBreak = !app.isBreak;
+                        app.timerSeconds = app.isBreak ? app.breakMinutes * 60 : app.focusMinutes * 60;
+                        
+                        if (!app.isBreak) {
+                            const currentXP = parseInt(localStorage.getItem('osmaniaBuddyXP') || '0');
+                            const currentMinutes = parseInt(localStorage.getItem('osmaniaBuddyMinutes') || '0');
+                            localStorage.setItem('osmaniaBuddyXP', currentXP + 50);
+                            localStorage.setItem('osmaniaBuddyMinutes', currentMinutes + app.focusMinutes);
+                        }
+                    }
+
+                    updateTimerDisplay();
+                }, 1000);
+            }
+        }
+
+        function pauseTimer() {
+            if (app.timerInterval) {
+                clearInterval(app.timerInterval);
+                app.isTimerRunning = false;
+            }
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            app.timerSeconds = app.focusMinutes * 60;
+            app.isBreak = false;
+            document.getElementById('focusInput').disabled = false;
+            updateTimerDisplay();
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(app.timerSeconds / 60);
+            const seconds = app.timerSeconds % 60;
+            const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('timerDisplay').textContent = display;
+
+            const totalSeconds = app.isBreak ? app.breakMinutes * 60 : app.focusMinutes * 60;
+            const progress = ((totalSeconds - app.timerSeconds) / totalSeconds) * 100;
+            document.getElementById('timerProgress').style.width = progress + '%';
+
+            if (app.isTimerRunning) {
+                document.getElementById('timerDisplay').classList.add('timer-running');
+            } else {
+                document.getElementById('timerDisplay').classList.remove('timer-running');
+            }
+        }
+
+        function updateTimerSettings() {
+            app.focusMinutes = parseInt(document.getElementById('focusInput').value);
+            app.breakMinutes = parseInt(document.getElementById('breakInput').value);
+            resetTimer();
+        }
+
+        // Task Manager
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const taskText = input.value.trim();
+
+            if (!taskText) {
+                alert('Please enter a task');
+                return;
+            }
+
+            const tasks = JSON.parse(localStorage.getItem('osmaniaBuddyTasks') || '[]');
+            const newTask = {
+                id: Date.now(),
+                text: taskText,
+                completed: false,
+                createdAt: new Date().toLocaleDateString()
+            };
+
+            tasks.push(newTask);
+            localStorage.setItem('osmaniaBuddyTasks', JSON.stringify(tasks));
+            input.value = '';
+            displayTasks();
+        }
+
+        function displayTasks() {
+            const tasks = JSON.parse(localStorage.getItem('osmaniaBuddyTasks') || '[]');
+            const container = document.getElementById('tasksList');
+
+            if (tasks.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-center py-8">No tasks yet. Add one to get started!</p>';
+                return;
+            }
+
+            container.innerHTML = tasks.map(task => `
+                <div class="task-item p-4 rounded-lg flex items-center gap-3 ${task.completed ? 'completed' : ''}">
+                    <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${task.id})" class="w-5 h-5 cursor-pointer">
+                    <div class="flex-1">
+                        <p class="task-text text-gray-300">${task.text}</p>
+                        <p class="text-xs text-gray-500">${task.createdAt}</p>
+                    </div>
+                    <button onclick="deleteTask(${task.id})" class="text-red-400 hover:text-red-300 text-sm">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        function toggleTask(taskId) {
+            const tasks = JSON.parse(localStorage.getItem('osmaniaBuddyTasks') || '[]');
+            const task = tasks.find(t => t.id === taskId);
+            
+            if (task) {
+                task.completed = !task.completed;
+                localStorage.setItem('osmaniaBuddyTasks', JSON.stringify(tasks));
+                
+                if (task.completed) {
+                    const currentXP = parseInt(localStorage.getItem('osmaniaBuddyXP') || '0');
+                    localStorage.setItem('osmaniaBuddyXP', currentXP + 10);
+                }
+                
+                displayTasks();
+            }
+        }
+
+        function deleteTask(taskId) {
+            const tasks = JSON.parse(localStorage.getItem('osmaniaBuddyTasks') || '[]');
+            const filteredTasks = tasks.filter(t => t.id !== taskId);
+            localStorage.setItem('osmaniaBuddyTasks', JSON.stringify(filteredTasks));
+            displayTasks();
+        }
+
+        // Study Calendar
+        function generateCalendar() {
+            const calendar = document.getElementById('studyCalendar');
+            const daysInMonth = 30;
+            const studyDays = JSON.parse(localStorage.getItem('osmaniaBuddyStudyDays') || '[]');
+
+            let html = '';
+            for (let day = 1; day <= daysInMonth; day++) {
+                const isStudied = studyDays.includes(day);
+                html += `
+                    <div class="calendar-day ${isStudied ? 'studied' : ''}" 
+                         onclick="toggleStudyDay(${day})" title="Day ${day}">
+                        ${day}
+                    </div>
+                `;
+            }
+            calendar.innerHTML = html;
+        }
+
+        function toggleStudyDay(day) {
+            const studyDays = JSON.parse(localStorage.getItem('osmaniaBuddyStudyDays') || '[]');
+            const index = studyDays.indexOf(day);
+
+            if (index > -1) {
+                studyDays.splice(index, 1);
+            } else {
+                studyDays.push(day);
+                const currentStreak = parseInt(localStorage.getItem('osmaniaBuddyStreak') || '0');
+                localStorage.setItem('osmaniaBuddyStreak', currentStreak + 1);
+            }
+
+            localStorage.setItem('osmaniaBuddyStudyDays', JSON.stringify(studyDays));
+            generateCalendar();
+        }
+
+        // Profile
+        function updateProfile() {
+            const profileMinutes = parseInt(localStorage.getItem('osmaniaBuddyMinutes') || '0');
+            const profileStreak = parseInt(localStorage.getItem('osmaniaBuddyStreak') || '0');
+            const profileXP = parseInt(localStorage.getItem('osmaniaBuddyXP') || '0');
+            const profileTests = parseInt(localStorage.getItem('osmaniaBuddyTests') || '0');
+            const tasks = JSON.parse(localStorage.getItem('osmaniaBuddyTasks') || '[]');
+            const completedTasks = tasks.filter(t => t.completed).length;
+
+            document.getElementById('profileName').textContent = app.currentUser.name;
+            document.getElementById('profileEmail').textContent = app.currentUser.email;
+            document.getElementById('profileJoinDate').textContent = app.currentUser.joinDate;
+            document.getElementById('profileMinutes').textContent = profileMinutes;
+            document.getElementById('profileStreak').textContent = profileStreak;
+            document.getElementById('profileXP').textContent = profileXP;
+            document.getElementById('profileTests').textContent = profileTests;
+            document.getElementById('profileTasksCompleted').textContent = completedTasks;
+        }
+
+        // AI Study Buddy
+        function toggleAIBuddy() {
+            const window = document.getElementById('aiBuddyWindow');
+            window.style.display = window.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.className = 'message-user chat-message';
+            userMessageDiv.innerHTML = `<p class="text-sm">${message}</p>`;
+            messagesContainer.appendChild(userMessageDiv);
+
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            setTimeout(() => {
+                const response = generateAIResponse(message);
+                const botMessageDiv = document.createElement('div');
+                botMessageDiv.className = 'message-bot chat-message';
+                botMessageDiv.innerHTML = `<p class="text-sm">${response}</p>`;
+                messagesContainer.appendChild(botMessageDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 500);
+        }
+
+        function generateAIResponse(userMessage) {
+            const lowerMessage = userMessage.toLowerCase();
+            
+            for (const rule of app.aiResponses) {
+                if (rule.keywords.some(keyword => lowerMessage.includes(keyword))) {
+                    return rule.response;
+                }
+            }
+
+            const defaultResponses = [
+                'That\'s a great question! Can you tell me more about what you\'re working on?',
+                'I\'m here to help! Check the relevant section in the app for more details.',
+                'Great initiative! Keep up the consistent studying! 💪',
+                'Feel free to use the resources available in the app to explore this topic!'
+            ];
+
+            return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+        }
+
+        // Initialize
+        function initApp() {
+            const savedUser = localStorage.getItem('osmaniaBuddyCurrentUser');
+            if (savedUser) {
+                app.currentUser = JSON.parse(savedUser);
+                navigateTo('dashboardPage');
+            }
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
